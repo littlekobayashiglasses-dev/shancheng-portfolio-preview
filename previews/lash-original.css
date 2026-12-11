@@ -1,0 +1,2 @@
+/* The untouched reference artwork is a fixed overlay above the moving eyes. */
+.character-figure .original-lashes{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
