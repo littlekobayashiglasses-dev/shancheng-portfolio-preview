@@ -9,9 +9,9 @@
 /* A light wash behind the content keeps the warm and cool tones connected. */
 body{
   background:
-    radial-gradient(ellipse 75% 24% at 3% 11%,rgba(246,220,195,.38),transparent 70%),
+    radial-gradient(ellipse 75% 24% at 97% 88%,rgba(246,220,195,.38),transparent 70%),
     radial-gradient(ellipse 80% 25% at 98% 34%,rgba(193,225,212,.36),transparent 72%),
-    linear-gradient(145deg,#f7f2e9 0%,#eff4ed 52%,#f5eee5 100%);
+    linear-gradient(325deg,#f7f2e9 0%,#eff4ed 52%,#f5eee5 100%);
   color:var(--ink);
 }
 .site-header{background:#f1f1e9;border-color:#c8d7ce;box-shadow:0 5px 18px rgba(49,86,73,.08)}

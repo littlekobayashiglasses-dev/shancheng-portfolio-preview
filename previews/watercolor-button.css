@@ -1,0 +1,59 @@
+/* A soft painted mark for the main invitation. Other buttons keep their usual shape. */
+.hero-copy .hero-button{
+  position:relative;
+  isolation:isolate;
+  min-width:174px;
+  min-height:56px;
+  padding:15px 24px;
+  gap:27px;
+  border:0;
+  border-radius:18px;
+  background:transparent;
+  box-shadow:none;
+  color:#fffaf4;
+  font-size:16px;
+  line-height:1.35;
+  letter-spacing:.02em;
+  transition:transform .25s ease;
+}
+.hero-copy .hero-button::before,
+.hero-copy .hero-button::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%2068%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cmask%20id%3D%22grain%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22220%22%20height%3D%2268%22%3E%3Crect%20width%3D%22220%22%20height%3D%2268%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M7%2026%20Q19%2024%2035%2025%20M9%2043%20Q20%2044%2034%2043%20M183%2019%20Q195%2018%20212%2020%20M187%2050%20Q200%2048%20213%2048%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M4%2034%20L15%2033%20M198%2027%20L216%2026%20M201%2039%20L216%2038%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.28%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22white%22%20mask%3D%22url(%23grain)%22%3E%3Cpath%20d%3D%22M5%2024%20Q10%2019%2021%2018%20L14%2016%20Q29%2013%2047%2015%20L41%2012%20Q58%2010%2078%2012%20Q97%209%20117%2011%20Q139%209%20158%2012%20L169%2011%20Q180%2012%20191%2015%20L186%2016%20Q201%2017%20208%2020%20L202%2022%20Q215%2023%20215%2028%20Q218%2032%20213%2036%20L217%2039%20Q213%2043%20203%2045%20L209%2047%20Q196%2051%20183%2051%20L187%2053%20Q169%2056%20153%2055%20Q133%2058%20114%2056%20Q95%2058%2076%2056%20Q56%2057%2042%2054%20L33%2055%20Q19%2053%2014%2050%20L20%2049%20Q8%2047%205%2044%20L9%2042%20Q2%2040%205%2035%20Q2%2030%207%2028%20Z%22%2F%3E%3Cpath%20d%3D%22M2%2021%20Q12%2017%2024%2018%20L16%2020%20Z%20M1%2046%20Q10%2049%2021%2049%20L14%2051%20Z%20M199%2014%20Q209%2015%20216%2018%20L203%2017%20Z%20M202%2053%20Q213%2052%20219%2049%20L208%2050%20Z%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%2068%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cmask%20id%3D%22grain%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22220%22%20height%3D%2268%22%3E%3Crect%20width%3D%22220%22%20height%3D%2268%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M7%2026%20Q19%2024%2035%2025%20M9%2043%20Q20%2044%2034%2043%20M183%2019%20Q195%2018%20212%2020%20M187%2050%20Q200%2048%20213%2048%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M4%2034%20L15%2033%20M198%2027%20L216%2026%20M201%2039%20L216%2038%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.28%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22white%22%20mask%3D%22url(%23grain)%22%3E%3Cpath%20d%3D%22M5%2024%20Q10%2019%2021%2018%20L14%2016%20Q29%2013%2047%2015%20L41%2012%20Q58%2010%2078%2012%20Q97%209%20117%2011%20Q139%209%20158%2012%20L169%2011%20Q180%2012%20191%2015%20L186%2016%20Q201%2017%20208%2020%20L202%2022%20Q215%2023%20215%2028%20Q218%2032%20213%2036%20L217%2039%20Q213%2043%20203%2045%20L209%2047%20Q196%2051%20183%2051%20L187%2053%20Q169%2056%20153%2055%20Q133%2058%20114%2056%20Q95%2058%2076%2056%20Q56%2057%2042%2054%20L33%2055%20Q19%2053%2014%2050%20L20%2049%20Q8%2047%205%2044%20L9%2042%20Q2%2040%205%2035%20Q2%2030%207%2028%20Z%22%2F%3E%3Cpath%20d%3D%22M2%2021%20Q12%2017%2024%2018%20L16%2020%20Z%20M1%2046%20Q10%2049%2021%2049%20L14%2051%20Z%20M199%2014%20Q209%2015%20216%2018%20L203%2017%20Z%20M202%2053%20Q213%2052%20219%2049%20L208%2050%20Z%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.hero-copy .hero-button::before{
+  background:
+    radial-gradient(ellipse at 22% 28%,rgba(134,181,157,.25),transparent 45%),
+    radial-gradient(ellipse at 83% 83%,rgba(22,71,64,.26),transparent 50%),
+    #315f58;
+}
+.hero-copy .hero-button::after{
+  background:
+    radial-gradient(ellipse at 22% 20%,rgba(170,199,164,.19),transparent 45%),
+    linear-gradient(105deg,#285b53 0%,#49786a 42%,#96563f 100%);
+  opacity:0;
+  transition:opacity .28s ease;
+}
+.hero-copy .hero-button:hover,
+.hero-copy .hero-button:focus-visible{
+  background:transparent;
+  box-shadow:none;
+  color:#fffaf4;
+}
+.hero-copy .hero-button:hover::after,
+.hero-copy .hero-button:focus-visible::after{opacity:1}
+.hero-copy .hero-button:focus-visible{outline:3px solid #a05c3d;outline-offset:5px}
+.hero-copy .hero-button span{font-size:17px;line-height:1;transition:transform .25s ease}
+.hero-copy .hero-button:hover span,.hero-copy .hero-button:focus-visible span{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy .hero-button,.hero-copy .hero-button::after,.hero-copy .hero-button span{transition:none}
+}
