@@ -1,5 +1,24 @@
 (() => {
   'use strict';
+  // The document has a <base href="../">, so the original section links
+  // otherwise drop a preview query string and reload a different cached page.
+  // Keep links to this document on the exact current path and query, including
+  // when the standalone site is opened from file://.
+  const currentDocument = new URL(window.location.href);
+  const sectionHashes = new Set(['#top', '#collection', '#viewer', '#about']);
+  for (const link of document.querySelectorAll('a[href*="#"]')) {
+    let destination;
+    try { destination = new URL(link.getAttribute('href'), document.baseURI); }
+    catch (_) { continue; }
+    if (!sectionHashes.has(destination.hash) ||
+        destination.origin !== currentDocument.origin ||
+        destination.host !== currentDocument.host ||
+        destination.pathname !== currentDocument.pathname) continue;
+    const sameDocument = new URL(currentDocument.href);
+    sameDocument.hash = destination.hash;
+    link.href = sameDocument.href;
+  }
+
   const header = document.querySelector('.site-header');
   const nav = header && header.querySelector('nav[aria-label="主要導覽"]');
   if (!header || !nav) return;
