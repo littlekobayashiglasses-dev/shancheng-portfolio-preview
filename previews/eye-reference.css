@@ -1,0 +1,4 @@
+.character-figure .reference-eye-boundary{position:absolute;inset:0;z-index:2;pointer-events:none;mask-image:url(#reference-eye-white);mask-mode:alpha;-webkit-mask-image:url(#reference-eye-white)}
+.character-figure .reference-eye-boundary-left{clip-path:inset(48% 56% 42% 32%)}
+.character-figure .reference-eye-boundary-right{clip-path:inset(48% 35% 42% 50%)}
+.character-figure .reference-eyelashes{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
