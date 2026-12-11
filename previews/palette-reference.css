@@ -1,0 +1,50 @@
+/* A soft, sun-warmed palette drawn from the supplied aqua, sage and apricot references. */
+:root{
+  --bg:#f1f1e9;
+  --ink:#284b49;
+  --muted:#456762;
+  --accent:#e4a273;
+  --lime:#4f7d70;
+}
+body{background:var(--bg);color:var(--ink)}
+.site-header{background:#f1f1e9;border-color:#c8d7ce;box-shadow:0 5px 18px rgba(49,86,73,.08)}
+.brand-mark,.brand-name,.site-header nav a,.preview-link{color:#315e58}
+.site-header nav a:hover,.preview-link:hover{color:#9c563d}
+.button{background:#35675e;color:#fffaf4}
+.button:hover{background:#477c70;color:#fff}
+.button-small span{color:#f7bc8e}
+.hero-copy h1{color:#284b49}
+.hero-copy h1 em{color:#57877b}
+.hero-copy .period{color:#bf7853}
+.hero-description{color:#446761}
+
+/* The moving strip stays predominantly warm orange, as previously requested. */
+.ticker{background:linear-gradient(105deg,#d99570 0%,#ecac83 53%,#f0cba2 100%);color:#203f39}
+.ticker span{color:#5b8272}
+
+.section-head p:not(.section-label),.about-copy p,.work-card-date,.sample-note{color:#456762}
+.collection-count strong{color:#4e8275}
+.collection-toolbar{border-color:#becfc3}
+.filters button{color:#466b61}
+.filters button:hover{color:#9c563d}
+.filters button.is-active{background:#f4e1b9;border-color:#dfc792;color:#31594f}
+.work-card-topline,.card-dimensions,.card-thickness{color:#3b6c60}
+.work-select:hover .work-card-name{color:#a75d3e}
+
+/* A broad wash links the object viewer to the mint-and-almond references. */
+.viewer-section{background:linear-gradient(140deg,#c2ded1 0%,#b6d5cb 58%,#d9e4d1 100%);color:#284b49}
+.viewer-copy>p:not(.section-label):not(.viewer-disclaimer),.viewer-detail p,.viewer-disclaimer{color:#315d55}
+.viewer-detail{border-color:#8eb7a5}
+.viewer-panel{background:#3f716a;box-shadow:0 18px 38px rgba(52,92,77,.14)}
+.viewer-controls button:hover{background:#efbd8d;color:#244b44}
+.specification-details,.specification-details summary{color:#315f57}
+.specification-details summary{border-color:#c2d5c7}
+.viewer-copy .specification-details summary{border-color:#8eb7a5}
+.specification-details summary:hover{color:#a45d3d}
+.about-star{color:#c9976b}
+footer{background:#315d54;color:#f8f7ee}
+.footer-inner p,.footer-inner>span{color:#d5e5d9}
+.footer-inner a{color:#fffaf3}
+::selection{background:#eac29e;color:#244b44}
+
+@media(max-width:650px){.site-header{background:#f1f1e9}}
