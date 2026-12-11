@@ -1,5 +1,5 @@
-/* A soft painted mark for the main invitation. Other buttons keep their usual shape. */
-.hero-copy .hero-button{
+/* Soft painted marks for the two main actions. */
+:is(.hero-copy .hero-button,#upload-trigger){
   position:relative;
   isolation:isolate;
   min-width:174px;
@@ -16,8 +16,8 @@
   letter-spacing:.02em;
   transition:transform .25s ease;
 }
-.hero-copy .hero-button::before,
-.hero-copy .hero-button::after{
+:is(.hero-copy .hero-button,#upload-trigger)::before,
+:is(.hero-copy .hero-button,#upload-trigger)::after{
   content:"";
   position:absolute;
   z-index:-1;
@@ -30,30 +30,54 @@
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
 }
-.hero-copy .hero-button::before{
+:is(.hero-copy .hero-button,#upload-trigger)::before{
   background:
     radial-gradient(ellipse at 22% 28%,rgba(134,181,157,.25),transparent 45%),
     radial-gradient(ellipse at 83% 83%,rgba(22,71,64,.26),transparent 50%),
     #315f58;
 }
-.hero-copy .hero-button::after{
+:is(.hero-copy .hero-button,#upload-trigger)::after{
   background:
     radial-gradient(ellipse at 22% 20%,rgba(170,199,164,.19),transparent 45%),
     linear-gradient(105deg,#285b53 0%,#49786a 42%,#96563f 100%);
   opacity:0;
   transition:opacity .28s ease;
 }
-.hero-copy .hero-button:hover,
-.hero-copy .hero-button:focus-visible{
+:is(.hero-copy .hero-button,#upload-trigger):hover,
+:is(.hero-copy .hero-button,#upload-trigger):focus-visible{
   background:transparent;
   box-shadow:none;
   color:#fffaf4;
 }
-.hero-copy .hero-button:hover::after,
-.hero-copy .hero-button:focus-visible::after{opacity:1}
-.hero-copy .hero-button:focus-visible{outline:3px solid #a05c3d;outline-offset:5px}
-.hero-copy .hero-button span{font-size:17px;line-height:1;transition:transform .25s ease}
-.hero-copy .hero-button:hover span,.hero-copy .hero-button:focus-visible span{transform:translate(2px,-2px)}
+:is(.hero-copy .hero-button,#upload-trigger):hover::after,
+:is(.hero-copy .hero-button,#upload-trigger):focus-visible::after{opacity:1}
+:is(.hero-copy .hero-button,#upload-trigger):focus-visible{outline:3px solid #a05c3d;outline-offset:5px}
+:is(.hero-copy .hero-button,#upload-trigger) span{font-size:17px;line-height:1;transition:transform .25s ease}
+:is(.hero-copy .hero-button,#upload-trigger):hover span,:is(.hero-copy .hero-button,#upload-trigger):focus-visible span{transform:translate(2px,-2px)}
+/* A smaller, warm-toned reverse stroke makes the header action a companion. */
+#upload-trigger{
+  min-width:132px;
+  min-height:48px;
+  padding:10px 20px;
+  gap:10px;
+  font-size:14px;
+  line-height:1.25;
+  white-space:nowrap;
+}
+#upload-trigger::before{
+  background:
+    radial-gradient(ellipse at 24% 24%,rgba(243,186,141,.17),transparent 43%),
+    radial-gradient(ellipse at 82% 78%,rgba(87,44,31,.17),transparent 48%),
+    #8a4b35;
+  transform:scaleX(-1);
+}
+#upload-trigger::after{
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(224,191,151,.14),transparent 40%),
+    linear-gradient(105deg,#285b53 0%,#49786a 42%,#96563f 100%);
+  transform:scaleX(-1);
+}
+#upload-trigger span{color:#fffaf4;font-size:18px}
 @media(prefers-reduced-motion:reduce){
-  .hero-copy .hero-button,.hero-copy .hero-button::after,.hero-copy .hero-button span{transition:none}
+  :is(.hero-copy .hero-button,#upload-trigger),:is(.hero-copy .hero-button,#upload-trigger)::after,:is(.hero-copy .hero-button,#upload-trigger) span{transition:none}
 }
