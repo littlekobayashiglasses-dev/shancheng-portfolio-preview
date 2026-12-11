@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-</head>
+<link rel="stylesheet" href="previews/readonly.css"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="作品之間，回到首頁"><span class="brand-mark">W<span>.</span></span><span class="brand-name">作品之間<small>PERSONAL ARCHIVE</small></span></a>
@@ -44,5 +44,6 @@
   <script>const themeButton=document.getElementById('theme-toggle');const heroImage=document.getElementById('hero-image');function applyTheme(theme){document.body.dataset.theme=theme;document.getElementById('theme-label').textContent=theme==='blue'?'藍橘配色':'綠橘配色';heroImage.src=theme==='blue'?'assets/demo-collection-blue.png':'assets/demo-collection.png';themeButton.setAttribute('aria-label',theme==='blue'?'目前為藍橘配色，切換成綠橘配色':'目前為綠橘配色，切換成藍橘配色')}let savedTheme;try{savedTheme=localStorage.getItem('portfolio-theme')}catch(e){}applyTheme(savedTheme==='blue'?'blue':'green');themeButton.addEventListener('click',()=>{const next=document.body.dataset.theme==='blue'?'green':'blue';applyTheme(next);try{localStorage.setItem('portfolio-theme',next)}catch(e){}});</script>
 </body>
 </html>
+
 
 
