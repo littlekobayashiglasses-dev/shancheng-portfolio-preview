@@ -7,10 +7,11 @@
 .character-figure .hair-hotspot:hover{background:rgba(247,198,126,.13)}
 .hair-effect{position:absolute;z-index:7;inset:0;pointer-events:none;overflow:visible}
 .hair-effect-piece{position:absolute;opacity:0;pointer-events:none;transform-origin:center}
-.hair-effect-star{width:7%;height:7%;background:#f2b76b;clip-path:polygon(50% 0,60% 35%,100% 50%,60% 65%,50% 100%,40% 65%,0 50%,40% 35%);filter:drop-shadow(0 2px 3px rgba(200,127,56,.16))}
-.hair-effect-orb{width:2.8%;height:2.8%;background:#ffe2a9;border-radius:50%;box-shadow:0 0 0 3px rgba(247,188,105,.2)}
-.hair-effect-ahoge .hair-effect-star{left:49%;top:4%}.hair-effect-ahoge .hair-effect-orb{left:56%;top:9%}
-.hair-effect-ponytail .hair-effect-star{left:86%;top:39%}.hair-effect-ponytail .hair-effect-orb{left:84%;top:48%}
+.hair-effect-star{width:9%;height:9%;background:#f2b76b;clip-path:polygon(50% 0,60% 35%,100% 50%,60% 65%,50% 100%,40% 65%,0 50%,40% 35%);filter:drop-shadow(0 2px 3px rgba(200,127,56,.16))}
+.hair-effect-orb{width:3.6%;height:3.6%;background:#ffe2a9;border-radius:50%;box-shadow:0 0 0 4px rgba(247,188,105,.22),0 0 12px rgba(243,177,93,.28)}
+.hair-effect-ripple{width:15%;height:15%;border:2px solid rgba(237,168,92,.9);border-radius:50%;box-shadow:0 0 0 5px rgba(249,205,148,.2),0 0 16px rgba(239,174,100,.3)}
+.hair-effect-ahoge .hair-effect-star{left:49%;top:4%}.hair-effect-ahoge .hair-effect-orb{left:57%;top:9%}.hair-effect-ahoge .hair-effect-ripple{left:45.5%;top:1%}
+.hair-effect-ponytail .hair-effect-star{left:84%;top:38%}.hair-effect-ponytail .hair-effect-orb{left:83%;top:49%}.hair-effect-ponytail .hair-effect-ripple{left:81%;top:35%}
 @media(prefers-reduced-motion:reduce){.character-figure .hair-hotspot{transition:none}}
 .character-figure .hair-hotspot-ponytail{left:79%;top:18%;width:max(44px,16%);height:53%;clip-path:none;border-radius:40%}
 /* Isolate the original, softly coloured tuft without redrawing it.  Its

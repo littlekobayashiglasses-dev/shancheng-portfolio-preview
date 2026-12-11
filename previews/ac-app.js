@@ -44,6 +44,18 @@
   const viewerThicknessControl = $('#thickness-control');
   const viewerDimensionControl = $('#dimensions-control');
   viewerThicknessControl.before(viewerSpecs);
+  const viewerMeasurement = document.createElement('p');
+  viewerMeasurement.className = 'viewer-measurement';
+  viewerMeasurement.setAttribute('aria-live', 'polite');
+  viewerSpecs.before(viewerMeasurement);
+  // Keep the decorative label outside the preview so it never covers artwork.
+  const viewerWatermark = $('.viewer-stage .stage-watermark');
+  if (viewerWatermark) {
+    viewerWatermark.textContent = 'LOOK AGAIN.';
+    $('.viewer-controls').after(viewerWatermark);
+  }
+  $('#viewer-width').placeholder = '例：6';
+  $('#viewer-height').placeholder = '例：10';
   viewerSpecs.append(viewerThicknessControl, viewerDimensionControl);
   const viewerApparelControl = document.createElement('div');
   viewerApparelControl.className = 'apparel-specification';
@@ -121,6 +133,7 @@
       if (input !== source) input.value = String(thickness);
       setButtonBounds(input, $('#viewer-thickness-minus'), $('#viewer-thickness-plus'), thickness);
       applyThickness(thickness);
+      updateViewerMeasurement(work);
     }
     document.querySelectorAll('#work-grid .work-card[data-work-id]').forEach(article => {
       if (article.dataset.workId !== String(work.id)) return;
@@ -198,6 +211,19 @@
     const source = work.sample ? (demoDimensions[work.id] || {}) : work;
     return typeof source[key] === 'string' ? source[key] : '';
   }
+  function updateViewerMeasurement(work) {
+    const details = [];
+    if (work.category === 'acrylic') details.push(`厚度 ${workThickness(work)} mm`);
+    if (work.category !== 'apparel') {
+      const width = workDimension(work, 'width');
+      const height = workDimension(work, 'height');
+      if (width !== null && height !== null) details.push(`尺寸 ${width} × ${height} cm`);
+      else if (width !== null) details.push(`寬 ${width} cm，高未填`);
+      else if (height !== null) details.push(`寬未填，高 ${height} cm`);
+    }
+    viewerMeasurement.textContent = details.join(' · ');
+    viewerMeasurement.hidden = details.length === 0;
+  }
   function refreshApparelFields(work, source) {
     if (current && current.id === work.id) {
       for (const key of ['apparelSize', 'apparelNotes']) {
@@ -248,6 +274,7 @@
       obj.style.removeProperty('--art-width');
       obj.style.removeProperty('--art-height');
     }
+    if (current && current.id === work.id) updateViewerMeasurement(work);
   }
   function refreshDimensions(work, source) {
     const width = workDimension(work, 'width');
@@ -341,6 +368,9 @@
     const isApparel = work.category === 'apparel';
     viewerDimensionControl.hidden = isApparel;
     viewerApparelControl.hidden = !isApparel;
+    $('#dimensions-help').textContent = work.category === 'acrylic'
+      ? '輸入 0.1–200 cm；填入寬和高後，立牌依比例呈現，並非實際大小。'
+      : '輸入 0.1–200 cm，記錄作品尺寸。';
     $('#viewer-apparel-size').value = apparelValue(work, 'apparelSize');
     $('#viewer-apparel-notes').value = apparelValue(work, 'apparelNotes');
     viewerApparelControl.querySelector('.apparel-size-error').textContent = '';
@@ -508,7 +538,7 @@
           input.className = 'card-dimensions-input';
           input.dataset.axis = axis;
           input.type = 'number'; input.min = '0.1'; input.max = '200'; input.step = 'any'; input.inputMode = 'decimal';
-          input.placeholder = '—';
+          input.placeholder = axis === 'width' ? '6' : '10';
           input.setAttribute('aria-label', `${work.name} 的${text}度（公分）`);
           const value = workDimension(work, axis);
           input.value = value === null ? '' : String(value);
@@ -516,7 +546,12 @@
           label.append(input, unit); dimensions.append(label);
           bindDimension(input, axis, () => work, dimStatus);
         }
-        dimensions.append(dimStatus); cardSpecs.append(dimensions);
+        const dimHelp = document.createElement('small');
+        dimHelp.className = 'card-dimensions-help';
+        dimHelp.textContent = work.category === 'acrylic'
+          ? '可填 0.1–200 cm，例如 6 × 10；預覽依比例顯示。'
+          : '可填 0.1–200 cm，例如 6 × 10。';
+        dimensions.append(dimHelp, dimStatus); cardSpecs.append(dimensions);
       }
       article.append(cardSpecs);
       if (!work.sample) {

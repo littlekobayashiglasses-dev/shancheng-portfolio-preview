@@ -1,0 +1,31 @@
+/* Small, honest measurement feedback beside the object being previewed. */
+.viewer-copy .viewer-measurement{
+  margin:20px 0 0;
+  color:#294f48;
+  font-size:14px;
+  line-height:1.6;
+  font-weight:700;
+}
+.viewer-copy .viewer-measurement[hidden]{display:none}
+.card-dimensions-help{
+  flex-basis:100%;
+  color:#345b57;
+  font-size:14px;
+  line-height:1.55;
+}
+/* Prevent large flat product images from stretching the preview's grid track. */
+.viewer-stage:not(.is-standee){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+}
+.viewer-stage:not(.is-standee) .viewer-object{min-width:0;min-height:0}
+/* Keep the decorative phrase outside the image area. */
+.viewer-panel>.stage-watermark{
+  position:static;
+  display:block;
+  margin:15px 2px 0;
+  color:#e7efe7;
+  font-size:11px;
+  line-height:1.3;
+  letter-spacing:.1em;
+}

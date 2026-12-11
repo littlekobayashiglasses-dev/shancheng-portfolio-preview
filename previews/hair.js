@@ -36,7 +36,9 @@
     star.className = 'hair-effect-piece hair-effect-star';
     const orb = document.createElement('span');
     orb.className = 'hair-effect-piece hair-effect-orb';
-    effect.append(star, orb);
+    const ripple = document.createElement('span');
+    ripple.className = 'hair-effect-piece hair-effect-ripple';
+    effect.append(ripple, star, orb);
     figure.append(button, effect);
     let animations = [];
     button.addEventListener('click', event => {
@@ -56,14 +58,17 @@
       }
       if (!star.animate) return;
       const still = reduced.matches;
-      const timing = {duration:still ? 280 : 750, easing:'cubic-bezier(.16,1,.3,1)'};
+      const timing = {duration:still ? 400 : 1000, easing:'cubic-bezier(.16,1,.3,1)'};
       const starFrames = still
         ? [{opacity:.9},{opacity:0}]
         : [{opacity:0,transform:'translateY(3px) scale(.35) rotate(-18deg)'},{opacity:1,transform:'translateY(-3px) scale(1) rotate(0deg)',offset:.35},{opacity:0,transform:'translateY(-9px) scale(.8) rotate(12deg)'}];
       const orbFrames = still
         ? [{opacity:.8},{opacity:0}]
         : [{opacity:0,transform:'translateY(2px) scale(.45)'},{opacity:.9,transform:'translateY(-2px) scale(1)',offset:.38},{opacity:0,transform:'translateY(-8px) scale(.6)'}];
-      animations = [star.animate(starFrames,timing),orb.animate(orbFrames,{...timing,delay:still ? 0 : 60})];
+      const rippleFrames = still
+        ? [{opacity:.7},{opacity:0}]
+        : [{opacity:0,transform:'scale(.45)'},{opacity:.8,transform:'scale(.78)',offset:.25},{opacity:0,transform:'scale(1.35)'}];
+      animations = [ripple.animate(rippleFrames,timing),star.animate(starFrames,timing),orb.animate(orbFrames,{...timing,delay:still ? 0 : 60})];
     });
   }
 })();
