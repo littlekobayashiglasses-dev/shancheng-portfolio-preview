@@ -1,0 +1,21 @@
+/* A restrained, image-shaped milky sheen on the reverse side only. */
+.standee-gloss{display:none}
+.viewer-object.is-standee .standee-gloss{
+  display:block;position:absolute;pointer-events:none;left:50%;bottom:21.5%;
+  height:62%;width:auto;max-width:72%;aspect-ratio:var(--source-ratio,1);
+  transform:translateX(-50%) rotateY(180deg) translateZ(calc(var(--standee-depth) / 2 + 2px)) scaleX(-1);
+  backface-visibility:hidden;
+  background:linear-gradient(112deg,rgba(243,249,246,.26) 0%,rgba(255,255,255,.14) 22%,rgba(255,255,255,.50) 25%,rgba(255,255,255,.19) 28%,rgba(232,247,245,.20) 55%,rgba(255,255,255,.42) 58%,rgba(255,255,255,.17) 61%,rgba(232,247,245,.21) 100%);
+  -webkit-mask-image:var(--standee-mask);mask-image:var(--standee-mask);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.viewer-object.is-standee.has-dimensions .standee-gloss{
+  width:var(--art-width);height:var(--art-height);max-width:none;max-height:none;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+}
+@media(max-width:650px){
+  .viewer-object.is-standee .standee-gloss{height:59%;bottom:22%}
+  .viewer-object.is-standee.has-dimensions .standee-gloss{width:var(--art-width);height:var(--art-height)}
+}

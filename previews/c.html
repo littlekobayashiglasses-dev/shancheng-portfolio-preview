@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c211d">
+  <title>提案 C 杏色日常 — 作品之間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="previews/c.css">
+</head>
+<body><div class="preview-bar"><a href="preview.html">← 返回三款比較</a><div><a href="previews/a.html">A</a><a href="previews/b.html">B</a><a class="current" href="previews/c.html" aria-current="page">C</a></div><span>配色提案 C · 杏色日常</span></div>
+  <header class="site-header">
+    <a class="brand" href="previews/c.html#top" aria-label="作品之間，回到首頁"><span class="brand-mark">W<span>.</span></span><span class="brand-name">作品之間<small>PERSONAL ARCHIVE</small></span></a>
+    <nav aria-label="主要導覽"><a href="previews/c.html#collection">作品收藏</a><a href="previews/c.html#viewer">角度預覽</a><a href="previews/c.html#about">關於這裡</a></nav>
+    <div class="header-actions"><a class="preview-link" href="preview.html">切換預覽 ↗</a><button class="button button-small" id="upload-trigger" type="button">新增作品 <span>＋</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        
+        <h1>把喜歡的事，<br><em>做成看得見的</em><br>模樣<span class="period">。</span></h1>
+        <p class="hero-description">從一張圖，到一件拿在手裡的作品。<br>這裡收藏那些慢慢成形的靈感與日常。</p>
+        <a class="button hero-button" href="previews/c.html#collection">逛逛作品 <span aria-hidden="true">↗</span></a>
+        <div class="hero-foot"><span>MADE WITH IDEAS &amp; A LITTLE JOY</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </div>
+      <div class="hero-visual"><img id="hero-image" src="assets/demo-teal.png" alt="壓克力立牌、印花衣服與鏡子的 AI 示意商品陳列"><div class="visual-tag"><span class="tag-dot"></span> COLLECTION OF LITTLE THINGS</div><div class="visual-caption"><span>IDEAS, MADE REAL.</span><span>AI 示意圖</span></div></div>
+      <div class="hero-side">A PERSONAL COLLECTION <span>✳</span> MADE TO BE SEEN</div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div>ACRYLIC STANDEES <span>✳</span> PRINTED APPAREL <span>✳</span> EVERYDAY OBJECTS <span>✳</span> MADE WITH JOY <span>✳</span> ACRYLIC STANDEES <span>✳</span> PRINTED APPAREL</div></div>
+    <section class="collection wrap" id="collection">
+      <div class="section-head"><div><h2>靈感的收藏<span>。</span></h2><p>每件作品，都有一個值得留下的時刻。</p></div><div class="collection-count"><strong id="work-count">03</strong><span>件作品<br>AND COUNTING</span></div></div>
+      <div class="collection-toolbar"><div id="filter-buttons" class="filters" aria-label="作品分類"><button type="button" class="is-active" data-filter="all">全部作品</button><button type="button" data-filter="acrylic">壓克力立牌</button><button type="button" data-filter="apparel">印花衣服</button><button type="button" data-filter="mirror">鏡子</button></div><span class="toolbar-note">SELECT A PIECE TO EXPLORE ↗</span></div>
+      <div class="work-grid" id="work-grid"></div>
+      <p class="sample-note">✳ 預設作品為示意內容。新增你的商品圖片，開始建立自己的作品集。</p>
+    </section>
+    <section class="viewer-section" id="viewer"><div class="wrap viewer-layout"><div class="viewer-copy"><h2>換個角度，<br>再喜歡一次<span>。</span></h2><p>拖曳作品，看看不同角度的模樣。每個小細節，都值得多看一眼。</p><div class="viewer-detail"><span id="viewer-index">01 / 03</span><div><h3 id="viewer-title">小小探險家</h3><p><span id="viewer-category">壓克力立牌</span><span class="separator"> / </span><span id="viewer-date">2025.05.18</span></p></div></div><p class="viewer-disclaimer" id="viewer-note">單張圖片為透視模擬，無法呈現真實背面與側面。</p></div><div class="viewer-panel"><div class="stage-top"><span>OBJECT VIEWER</span><span>DRAG TO ROTATE ↔</span></div><div class="viewer-stage" id="viewer-stage" tabindex="0" aria-label="拖曳以旋轉作品預覽"><div class="stage-ring"></div><div id="viewer-object" class="viewer-object"><img id="viewer-image" src="assets/preview-acrylic.svg" alt="作品角度預覽" draggable="false"></div><span class="stage-watermark">LOOK<br>AGAIN.</span></div><div class="viewer-controls"><div><button type="button" id="rotate-left" aria-label="向左旋轉">←</button><button type="button" id="rotate-right" aria-label="向右旋轉">→</button><button type="button" id="reset-angle" class="reset-button">重設角度</button></div><span id="angle-value">0°</span></div></div></div></section>
+    <section class="about wrap" id="about"><div><h2>讓想法，有個<br>可以停留的地方<span>。</span></h2></div><div class="about-copy"><p>這是一個放作品、放靈感，也放下每次嘗試的地方。從平面的設計到實際的物件，慢慢累積屬於自己的創作紀錄。</p><button class="text-button" id="add-work" type="button">新增一件作品 <span>↗</span></button></div><div class="about-star">✳</div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><span class="footer-brand">作品之間<span>.</span></span><p>KEEP MAKING, KEEP COLLECTING.</p></div><span>MADE FOR THE THINGS YOU LOVE.</span><a href="previews/c.html#top">回到頂部 ↑</a></div></footer>
+  <dialog id="work-dialog"><form id="work-form"><div class="dialog-head"><div><h2>新增作品<span>。</span></h2></div><button id="close-dialog" class="close-button" type="button" aria-label="關閉">×</button></div><p class="dialog-intro">上傳一張商品圖片，記錄作品的樣子與製作日期。</p><label>作品名稱<input name="name" maxlength="60" required placeholder="例如：小小探險家立牌"></label><div class="form-row"><label>作品類別<select name="category" required><option value="acrylic">壓克力立牌</option><option value="apparel">印花衣服</option><option value="mirror">鏡子</option></select></label><label>製作日期<input name="date" type="date" required></label></div><label>商品圖片<input name="image" type="file" accept="image/*" required><small>建議使用清晰、背景簡單的圖片。</small></label><label>作品介紹 <span class="optional">選填</span><textarea name="description" rows="3" maxlength="300" placeholder="寫下這件作品的小故事"></textarea></label><p id="form-error" class="form-error" role="alert"></p><p class="storage-note">作品儲存在這個瀏覽器中；清除瀏覽資料或更換裝置後可能無法保留。</p><div class="dialog-actions"><button type="button" id="cancel-dialog" class="cancel-button">取消</button><button type="submit" class="button">加入作品集 ↗</button></div></form></dialog>
+  <script src="previews/app.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
