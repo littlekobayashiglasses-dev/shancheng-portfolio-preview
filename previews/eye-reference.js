@@ -10,6 +10,12 @@
   defs.style.pointerEvents = 'none';
   defs.setAttribute('aria-hidden', 'true');
   defs.innerHTML = `<defs>
+    <filter id="reference-iris-clean" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" result="orange" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.5 -2.5 0 0 -.25"/>
+      <feColorMatrix in="SourceGraphic" result="highlight" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  8.333 8.333 8.333 0 -24"/>
+      <feComposite in="orange" in2="highlight" operator="arithmetic" k2="1" k3="1" result="eye-alpha"/>
+      <feComposite in="SourceGraphic" in2="eye-alpha" operator="in"/>
+    </filter>
     <filter id="reference-white-alpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 1 1 0 -2.85"/><feComponentTransfer><feFuncA type="linear" slope="7"/></feComponentTransfer></filter>
     <mask id="reference-eye-white" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha"><image href="assets/shancheng-eye-visible-reference.png" width="1" height="1" filter="url(#reference-white-alpha)"/></mask>
     <!-- The reference exports orange over solid black. Recover the original
