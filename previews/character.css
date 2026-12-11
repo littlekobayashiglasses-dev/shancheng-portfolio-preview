@@ -59,12 +59,3 @@
 .iris-window-right{clip-path:ellipse(4.6% 4.7% at 57% 54.7%)}
 .iris-window-left .iris-image{clip-path:ellipse(3.7% 4.6% at 38.65% 55%)}
 .iris-window-right .iris-image{clip-path:ellipse(4% 4.6% at 57.3% 55%)}
-
-/* Keep the original lower lashes and glasses in front of the moving eyes. */
-.eye-frame-lower{clip-path:polygon(30% 55.4%,65% 55.4%,65% 60.5%,30% 60.5%)}
-
-.eye-frame-lower{clip-path:polygon(30% 56.3%,65% 56.3%,65% 60.5%,30% 60.5%)} 
-.eye-lash-layer{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
-
-/* Preserve the earlier gaze range; lashes remain on their separate fixed layer. */
-.eye-frame-lower{clip-path:polygon(30% 57.15%,65% 57.15%,65% 60.5%,30% 60.5%)}
