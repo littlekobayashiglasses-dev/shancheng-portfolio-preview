@@ -107,3 +107,49 @@ dialog{border:0;border-radius:26px;box-shadow:0 24px 70px rgba(25,53,49,.24)}inp
 
 /* Give each work enough room on phones. */
 @media(max-width:650px){.work-grid{grid-template-columns:minmax(0,1fr);gap:32px}.work-card-image{height:auto;aspect-ratio:1 / 1}}
+
+/* Keep compact Chinese labels and supporting copy comfortable to read. */
+.preview-link,
+.filters button,
+.hero-index > span:last-child,
+.visual-caption > span:last-child,
+.collection-count .collection-count-label,
+.work-card-topline > span:first-child,
+.work-card-date,
+.delete-work,
+.sample-note,
+.viewer-detail p,
+.viewer-copy .viewer-disclaimer,
+.thickness-control small,
+.thickness-error,
+.card-thickness label,
+.card-thickness-error,
+.dimensions-heading span,
+.dimensions-fields label,
+.dimensions-control small,
+.dimensions-error,
+.card-dimensions label,
+.card-dimensions .card-dimensions-heading,
+.card-dimensions-error,
+.stage-top > span:last-child,
+.stage-touch-hint,
+.viewer-controls .reset-button,
+.viewer-controls #angle-value,
+.footer-inner a,
+.dialog-intro,
+.storage-note,
+.form-error,
+form label,
+form small,
+.form-dimensions legend,
+.form-dimensions legend span,
+.form-dimensions small,
+#form-thickness-field small{
+  font-size:14px;
+  line-height:1.6;
+}
+.collection-count .collection-count-label{letter-spacing:0}
+@media(max-width:650px){
+  .site-header nav,.button-small{font-size:14px}
+  .card-dimensions label{font-size:14px}
+}

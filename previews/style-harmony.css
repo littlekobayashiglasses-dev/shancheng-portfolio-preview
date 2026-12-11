@@ -1,0 +1,77 @@
+/* Keep the gallery open and let the rounded artwork carry its colour. */
+.work-grid{align-items:start;gap:28px}
+.work-card{min-width:0}
+.work-card-image{border-radius:24px}
+.work-card-image img{object-fit:contain}
+.work-card-meta{padding:18px 0 0}
+.work-card-topline,.work-card-date{color:#416963}
+/* Assign colour by work/category so adding a work never shifts the palette. */
+.work-grid .work-card .work-card-image.category-acrylic{background:#e4a273}
+.work-grid .work-card .work-card-image.category-apparel{background:#96b9b9}
+.work-grid .work-card .work-card-image.category-mirror{background:#b3beaf}
+.work-grid .work-card[data-work-id="provided-acrylic"] .work-card-image{background:#e8ddbb}
+
+/* Disclosures share the same quiet line and the same affordance everywhere. */
+.specification-details{min-width:0;color:#315f5b}
+.specification-details summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 2px;
+  border-top:1px solid #c4d5ca;
+  color:#315f5b;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  list-style:none;
+  transition:color .2s ease;
+}
+.specification-details summary::-webkit-details-marker{display:none}
+.specification-details summary::after{
+  content:"";
+  flex:0 0 8px;
+  width:8px;
+  height:8px;
+  margin:0 3px 4px;
+  border-right:1.7px solid currentColor;
+  border-bottom:1.7px solid currentColor;
+  transform:rotate(45deg);
+  transition:transform .2s ease,margin .2s ease;
+}
+.specification-details[open] summary::after{transform:rotate(225deg);margin-top:5px;margin-bottom:0}
+.specification-details summary:hover{color:#a65e3b}
+.specification-details summary:focus-visible{outline:2px solid #a66e42;outline-offset:3px;border-radius:5px}
+.work-card .specification-details{margin:14px 0 0}
+.viewer-copy .specification-details{margin-top:24px;max-width:390px}
+.viewer-copy .specification-details summary{border-color:#84a99e}
+.viewer-copy .specification-details .thickness-control,
+.viewer-copy .specification-details .dimensions-control{margin-top:10px}
+
+/* Form and preview fields use the same softly rounded, low-contrast surfaces. */
+dialog{background:#eef1e9;color:#28494a;border-radius:24px}
+dialog input,dialog select,dialog textarea{
+  background:#fafaf5;
+  border-color:#a3bdb0;
+  border-radius:12px;
+}
+dialog .specification-details{margin-top:18px}
+dialog .specification-details summary{border-color:#c2d3c8}
+.dimension-input,.card-dimensions input{background:#f8faf4;border-color:#a6bfb2}
+.thickness-stepper{background:#f8faf4;border-color:#a6bfb2}
+.viewer-panel{border-radius:26px}
+.viewer-stage{border-radius:16px}
+
+@media(max-width:650px){
+  .collection .section-head{flex-direction:column;align-items:flex-start;gap:18px}
+  .collection .section-head>div:first-child{width:100%;min-width:0}
+  .collection .collection-count{align-self:flex-end}
+  .work-grid{gap:22px}
+  .work-card-image{border-radius:18px}
+  .viewer-panel{border-radius:22px}
+  .viewer-stage{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .specification-details summary,.specification-details summary::after{transition:none}
+}

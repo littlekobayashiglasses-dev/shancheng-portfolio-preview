@@ -30,6 +30,38 @@
   const dialog = $('#work-dialog');
   const form = $('#work-form');
   const error = $('#form-error');
+  // Dimensions are optional details: leave them closed until a visitor needs them.
+  function makeSpecificationDetails(label) {
+    const details = document.createElement('details');
+    details.className = 'specification-details';
+    const summary = document.createElement('summary');
+    summary.textContent = label;
+    details.append(summary);
+    return details;
+  }
+  const viewerSpecs = makeSpecificationDetails('尺寸與規格');
+  viewerSpecs.classList.add('viewer-specifications');
+  const viewerThicknessControl = $('#thickness-control');
+  const viewerDimensionControl = $('#dimensions-control');
+  viewerThicknessControl.before(viewerSpecs);
+  viewerSpecs.append(viewerThicknessControl, viewerDimensionControl);
+  const viewerApparelControl = document.createElement('div');
+  viewerApparelControl.className = 'apparel-specification';
+  viewerApparelControl.innerHTML = '<label for="viewer-apparel-size">服飾尺碼</label><input id="viewer-apparel-size" type="text" maxlength="80" placeholder="例如：S、M、L 或均碼"><label for="viewer-apparel-notes">版型與備註</label><textarea id="viewer-apparel-notes" rows="2" maxlength="200" placeholder="例如：寬鬆版型、偏大一號"></textarea><span class="apparel-size-error" role="status" aria-live="polite"></span>';
+  viewerSpecs.append(viewerApparelControl);
+  const formSpecs = makeSpecificationDetails('尺寸與規格（選填）');
+  formSpecs.classList.add('form-specifications');
+  const formThicknessControl = $('#form-thickness-field');
+  const formDimensionControl = form.querySelector('.form-dimensions');
+  formThicknessControl.before(formSpecs);
+  formSpecs.append(formThicknessControl, formDimensionControl);
+  const formApparelControl = document.createElement('div');
+  formApparelControl.className = 'form-apparel-specification';
+  formApparelControl.innerHTML = '<label for="form-apparel-size">服飾尺碼 <span class="optional">選填</span><input id="form-apparel-size" name="apparelSize" type="text" maxlength="80" placeholder="例如：S、M、L 或均碼"></label><label for="form-apparel-notes">版型與備註 <span class="optional">選填</span><textarea id="form-apparel-notes" name="apparelNotes" rows="2" maxlength="200" placeholder="例如：寬鬆版型、偏大一號"></textarea></label>';
+  formSpecs.append(formApparelControl);
+  form.addEventListener('invalid', event => {
+    if (formSpecs.contains(event.target)) formSpecs.open = true;
+  }, true);
   // Embedded masks let the standalone file:// version render without cross-origin mask fetches.
   const standaloneMasks = {
     'assets/user-standee.png': 'data:image/png;base64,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',
@@ -162,6 +194,41 @@
     const source = work.sample ? (demoDimensions[work.id] || {}) : work;
     return validDimension(source[axis + 'Cm']);
   }
+  function apparelValue(work, key) {
+    const source = work.sample ? (demoDimensions[work.id] || {}) : work;
+    return typeof source[key] === 'string' ? source[key] : '';
+  }
+  function refreshApparelFields(work, source) {
+    if (current && current.id === work.id) {
+      for (const key of ['apparelSize', 'apparelNotes']) {
+        const input = $('#viewer-' + (key === 'apparelSize' ? 'apparel-size' : 'apparel-notes'));
+        if (input !== source) input.value = apparelValue(work, key);
+      }
+    }
+    document.querySelectorAll('#work-grid .work-card[data-work-id]').forEach(article => {
+      if (article.dataset.workId !== String(work.id)) return;
+      article.querySelectorAll('[data-apparel-field]').forEach(input => {
+        if (input !== source) input.value = apparelValue(work, input.dataset.apparelField);
+      });
+    });
+  }
+  function bindApparelField(input, key, getWork, status) {
+    input.addEventListener('input', () => {
+      const work = getWork();
+      if (!work || work.category !== 'apparel') return;
+      let saved = true;
+      if (work.sample) {
+        if (!demoDimensions[work.id] || typeof demoDimensions[work.id] !== 'object') demoDimensions[work.id] = {};
+        demoDimensions[work.id][key] = input.value;
+        try { localStorage.setItem(demoDimensionsKey, JSON.stringify(demoDimensions)); } catch (_) { saved = false; }
+      } else {
+        work[key] = input.value;
+        saved = persist();
+      }
+      status.textContent = saved ? '' : '無法保存服飾資訊，但仍可繼續預覽。';
+      refreshApparelFields(work, input);
+    });
+  }
   function applyDimensions(work) {
     const width = workDimension(work, 'width');
     const height = workDimension(work, 'height');
@@ -241,8 +308,14 @@
   bindDimension($('#viewer-height'), 'height', () => current, $('#dimensions-error'));
   function updateFormThicknessVisibility() {
     const isAcrylic = form.elements.category.value === 'acrylic';
+    const isApparel = form.elements.category.value === 'apparel';
     $('#form-thickness-field').hidden = !isAcrylic;
     form.elements.thickness.required = isAcrylic;
+    form.elements.thickness.disabled = !isAcrylic;
+    formDimensionControl.hidden = isApparel;
+    formDimensionControl.disabled = isApparel;
+    formApparelControl.hidden = !isApparel;
+    formApparelControl.querySelectorAll('input, textarea').forEach(input => { input.disabled = !isApparel; });
   }
   const formThickness = $('#form-thickness');
   const formMinus = $('#form-thickness-minus');
@@ -257,11 +330,20 @@
   formMinus.addEventListener('click', () => stepForm(-0.5));
   formPlus.addEventListener('click', () => stepForm(0.5));
   bindWorkStepper($('#viewer-thickness'), $('#viewer-thickness-minus'), $('#viewer-thickness-plus'), () => current, $('#thickness-error'));
+  bindApparelField($('#viewer-apparel-size'), 'apparelSize', () => current, viewerApparelControl.querySelector('.apparel-size-error'));
+  bindApparelField($('#viewer-apparel-notes'), 'apparelNotes', () => current, viewerApparelControl.querySelector('.apparel-size-error'));
   form.elements.category.addEventListener('change', updateFormThicknessVisibility);
   updateFormThicknessVisibility();
   refreshFormBounds();
   function selectWork(work, scroll = false) {
     current = work;
+    viewerSpecs.open = false;
+    const isApparel = work.category === 'apparel';
+    viewerDimensionControl.hidden = isApparel;
+    viewerApparelControl.hidden = !isApparel;
+    $('#viewer-apparel-size').value = apparelValue(work, 'apparelSize');
+    $('#viewer-apparel-notes').value = apparelValue(work, 'apparelNotes');
+    viewerApparelControl.querySelector('.apparel-size-error').textContent = '';
     $('#dimensions-error').textContent = '';
     const width = workDimension(work, 'width');
     const height = workDimension(work, 'height');
@@ -344,6 +426,8 @@
       select.append(imageWrap, meta);
       select.addEventListener('click', () => selectWork(work, true));
       article.append(select);
+      const cardSpecs = makeSpecificationDetails('尺寸與規格');
+      cardSpecs.classList.add('card-specifications');
       if (work.category === 'acrylic') {
         const thickness = document.createElement('div');
         thickness.className = 'card-thickness';
@@ -382,34 +466,59 @@
         thickness.append(label, stepper, status);
         bindWorkStepper(input, minus, plus, () => work, status);
         setButtonBounds(input, minus, plus, workThickness(work));
-        article.append(thickness);
+        cardSpecs.append(thickness);
       }
-      const dimensions = document.createElement('div');
-      dimensions.className = 'card-dimensions';
-      const dimHeading = document.createElement('span');
-      dimHeading.className = 'card-dimensions-heading';
-      dimHeading.textContent = '尺寸（選填）';
-      dimensions.append(dimHeading);
-      const dimStatus = document.createElement('span');
-      dimStatus.className = 'card-dimensions-error';
-      dimStatus.setAttribute('role', 'status');
-      dimStatus.setAttribute('aria-live', 'polite');
-      for (const [axis, text] of [['width', '寬'], ['height', '高']]) {
-        const label = document.createElement('label');
-        label.append(document.createTextNode(text));
-        const input = document.createElement('input');
-        input.className = 'card-dimensions-input';
-        input.dataset.axis = axis;
-        input.type = 'number'; input.min = '0.1'; input.max = '200'; input.step = 'any'; input.inputMode = 'decimal';
-        input.placeholder = '—';
-        input.setAttribute('aria-label', `${work.name} 的${text}度（公分）`);
-        const value = workDimension(work, axis);
-        input.value = value === null ? '' : String(value);
-        const unit = document.createElement('span'); unit.textContent = 'cm'; unit.setAttribute('aria-hidden', 'true');
-        label.append(input, unit); dimensions.append(label);
-        bindDimension(input, axis, () => work, dimStatus);
+      if (work.category === 'apparel') {
+        const apparel = document.createElement('div');
+        apparel.className = 'apparel-specification card-apparel-specification';
+        const status = document.createElement('span');
+        status.className = 'apparel-size-error';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        for (const [key, text, placeholder] of [['apparelSize', '服飾尺碼', '例如：S、M、L 或均碼'], ['apparelNotes', '版型與備註', '例如：寬鬆版型、偏大一號']]) {
+          const label = document.createElement('label');
+          label.textContent = text;
+          const input = document.createElement(key === 'apparelNotes' ? 'textarea' : 'input');
+          if (key === 'apparelNotes') input.rows = 2;
+          else input.type = 'text';
+          input.dataset.apparelField = key;
+          input.maxLength = key === 'apparelNotes' ? 200 : 80;
+          input.placeholder = placeholder;
+          input.value = apparelValue(work, key);
+          input.setAttribute('aria-label', `${work.name} 的${text}`);
+          label.append(input); apparel.append(label);
+          bindApparelField(input, key, () => work, status);
+        }
+        apparel.append(status); cardSpecs.append(apparel);
+      } else {
+        const dimensions = document.createElement('div');
+        dimensions.className = 'card-dimensions';
+        const dimHeading = document.createElement('span');
+        dimHeading.className = 'card-dimensions-heading';
+        dimHeading.textContent = '尺寸（選填）';
+        dimensions.append(dimHeading);
+        const dimStatus = document.createElement('span');
+        dimStatus.className = 'card-dimensions-error';
+        dimStatus.setAttribute('role', 'status');
+        dimStatus.setAttribute('aria-live', 'polite');
+        for (const [axis, text] of [['width', '寬'], ['height', '高']]) {
+          const label = document.createElement('label');
+          label.append(document.createTextNode(text));
+          const input = document.createElement('input');
+          input.className = 'card-dimensions-input';
+          input.dataset.axis = axis;
+          input.type = 'number'; input.min = '0.1'; input.max = '200'; input.step = 'any'; input.inputMode = 'decimal';
+          input.placeholder = '—';
+          input.setAttribute('aria-label', `${work.name} 的${text}度（公分）`);
+          const value = workDimension(work, axis);
+          input.value = value === null ? '' : String(value);
+          const unit = document.createElement('span'); unit.textContent = 'cm'; unit.setAttribute('aria-hidden', 'true');
+          label.append(input, unit); dimensions.append(label);
+          bindDimension(input, axis, () => work, dimStatus);
+        }
+        dimensions.append(dimStatus); cardSpecs.append(dimensions);
       }
-      dimensions.append(dimStatus); article.append(dimensions);
+      article.append(cardSpecs);
       if (!work.sample) {
         const remove = document.createElement('button');
         remove.type = 'button';
@@ -501,6 +610,7 @@
   });
   function openDialog() {
     error.textContent = '';
+    formSpecs.open = false;
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
   }
   function closeDialog() {
@@ -547,7 +657,10 @@
         date: String(data.get('date') || ''),
         description: String(data.get('description') || '').trim(),
         thickness: String(data.get('category')) === 'acrylic' ? (validThickness(data.get('thickness')) || 3) : null,
-        widthCm: validDimension(data.get('width')), heightCm: validDimension(data.get('height')),
+        widthCm: String(data.get('category')) === 'apparel' ? null : validDimension(data.get('width')),
+        heightCm: String(data.get('category')) === 'apparel' ? null : validDimension(data.get('height')),
+        apparelSize: String(data.get('category')) === 'apparel' ? String(data.get('apparelSize') || '').trim() : '',
+        apparelNotes: String(data.get('category')) === 'apparel' ? String(data.get('apparelNotes') || '').trim() : '',
         image, sample: false
       };
       if (!work.name) { error.textContent = '請填寫作品名稱。'; return; }

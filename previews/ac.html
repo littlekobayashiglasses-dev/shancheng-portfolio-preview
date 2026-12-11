@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="previews/a.css"><link rel="stylesheet" href="previews/ac.css?v=20261212-5"><link rel="stylesheet" href="previews/ac-acrylic.css?v=20261212-4"><link rel="stylesheet" href="previews/character.css?v=20261212-16"><link rel="stylesheet" href="previews/hair.css?v=20261212-5">
-<link rel="stylesheet" href="previews/readonly.css"></head>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="previews/a.css"><link rel="stylesheet" href="previews/ac.css?v=20261212-type1"><link rel="stylesheet" href="previews/ac-acrylic.css?v=20261212-4"><link rel="stylesheet" href="previews/character.css?v=20261212-16"><link rel="stylesheet" href="previews/hair.css?v=20261212-5">
+<link rel="stylesheet" href="previews/specifications.css?v=1"><link rel="stylesheet" href="previews/style-harmony.css?v=4"><link rel="stylesheet" href="previews/readonly.css"></head>
 <body><header class="site-header">
     <a class="brand" href="previews/ac.html#top" aria-label="作品之間，回到首頁"><span class="brand-mark">W<span>.</span></span><span class="brand-name">作品之間<small>PERSONAL ARCHIVE</small></span></a>
     <nav aria-label="主要導覽"><a href="previews/ac.html#collection">作品收藏</a><a href="previews/ac.html#viewer">角度預覽</a><a href="previews/ac.html#about">關於這裡</a></nav>
@@ -27,7 +27,7 @@
     </section>
     <div class="ticker" aria-hidden="true"><div>ACRYLIC STANDEES <span>✳</span> PRINTED APPAREL <span>✳</span> EVERYDAY OBJECTS <span>✳</span> MADE WITH JOY <span>✳</span> ACRYLIC STANDEES <span>✳</span> PRINTED APPAREL</div></div>
     <section class="collection wrap" id="collection">
-      <div class="section-head"><div><h2>靈感的收藏<span>。</span></h2><p>每件作品，都有一個值得留下的時刻。</p></div><div class="collection-count"><strong id="work-count">03</strong><span>件作品<br>AND COUNTING</span></div></div>
+      <div class="section-head"><div><h2>靈感的收藏<span>。</span></h2><p>每件作品，都有一個值得留下的時刻。</p></div><div class="collection-count"><strong id="work-count">03</strong><span><span class="collection-count-label">件作品</span><br>AND COUNTING</span></div></div>
       <div class="collection-toolbar"><div id="filter-buttons" class="filters" aria-label="作品分類"><button type="button" class="is-active" data-filter="all">全部作品</button><button type="button" data-filter="acrylic">壓克力立牌</button><button type="button" data-filter="apparel">印花衣服</button><button type="button" data-filter="mirror">鏡子</button></div><span class="toolbar-note">SELECT A PIECE TO EXPLORE ↗</span></div>
       <div class="work-grid" id="work-grid"></div>
       <p class="sample-note">✳ 目前作品為示意內容，可自由調整尺寸與欣賞不同角度。</p>
@@ -37,7 +37,7 @@
   </main>
   <footer><div class="wrap footer-inner"><div><span class="footer-brand">作品之間<span>.</span></span><p>KEEP MAKING, KEEP COLLECTING.</p></div><span>MADE FOR THE THINGS YOU LOVE.</span><a href="previews/ac.html#top">回到頂部 ↑</a></div></footer>
   <dialog id="work-dialog"><form id="work-form"><div class="dialog-head"><div><h2>新增作品<span>。</span></h2></div><button id="close-dialog" class="close-button" type="button" aria-label="關閉">×</button></div><p class="dialog-intro">上傳一張商品圖片，記錄作品的樣子與製作日期。</p><label>作品名稱<input name="name" maxlength="60" required placeholder="例如：小小探險家立牌"></label><div class="form-row"><label>作品類別<select name="category" required><option value="acrylic">壓克力立牌</option><option value="apparel">印花衣服</option><option value="mirror">鏡子</option></select></label><label>製作日期<input name="date" type="date" required></label></div><div id="form-thickness-field"><label for="form-thickness">立牌厚度</label><div class="thickness-stepper form-thickness-stepper"><button type="button" id="form-thickness-minus" aria-label="減少新增作品的立牌厚度">−</button><input type="number" name="thickness" id="form-thickness" aria-label="新增作品立牌厚度（毫米）" inputmode="decimal" min="1" max="20" step="any" value="3" aria-describedby="form-thickness-help"><span aria-hidden="true">mm</span><button type="button" id="form-thickness-plus" aria-label="增加新增作品的立牌厚度">＋</button></div><small id="form-thickness-help">輸入 1–20 mm，可在預覽中隨時調整。</small></div><fieldset class="form-dimensions"><legend>作品尺寸 <span class="optional">選填</span></legend><div class="form-dimension-fields"><label for="form-width">寬（cm）<input type="number" name="width" id="form-width" inputmode="decimal" min="0.1" max="200" step="any" placeholder="例如：6"></label><label for="form-height">高（cm）<input type="number" name="height" id="form-height" inputmode="decimal" min="0.1" max="200" step="any" placeholder="例如：10"></label></div><small>可依作品需要輸入；輸入寬和高後，立牌預覽比例會跟著調整。</small></fieldset><label>商品圖片<input name="image" type="file" accept="image/*" required><small>建議使用清晰、背景簡單的圖片。</small></label><label>作品介紹 <span class="optional">選填</span><textarea name="description" rows="3" maxlength="300" placeholder="寫下這件作品的小故事"></textarea></label><p id="form-error" class="form-error" role="alert"></p><p class="storage-note">作品儲存在這個瀏覽器中；清除瀏覽資料或更換裝置後可能無法保留。</p><div class="dialog-actions"><button type="button" id="cancel-dialog" class="cancel-button">取消</button><button type="submit" class="button">加入作品集 ↗</button></div></form></dialog>
-  <script src="previews/ac-app.js?v=20261212-4"></script>
+  <script src="previews/ac-app.js?v=20261212-spec1"></script>
   <script src="previews/ac-motion.js"></script>
   <script src="previews/character.js?v=20261212-4"></script>
   <script src="previews/hair.js?v=20261212-5"></script>

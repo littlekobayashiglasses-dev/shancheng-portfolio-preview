@@ -1,0 +1,22 @@
+/* Optional details stay compact until opened; native details supports keyboard use. */
+.specification-details{margin-top:18px;min-width:0}
+.specification-details summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:700;line-height:1.4}
+.specification-details summary::-webkit-details-marker{display:none}
+.specification-details summary::after{content:'＋';font-size:18px;line-height:1}
+.specification-details[open] summary::after{content:'−'}
+.specification-details summary:focus-visible{outline:3px solid #ac6d3d;outline-offset:3px}
+.card-specifications .card-thickness,.card-specifications .card-dimensions{margin-top:14px}
+.viewer-specifications .thickness-control,.viewer-specifications .dimensions-control{margin-top:18px}
+.form-specifications{margin:18px 0}
+.form-specifications .form-dimensions,.form-specifications #form-thickness-field{margin:16px 0}
+.apparel-specification,.form-apparel-specification{display:grid;gap:7px;margin-top:16px}
+.apparel-specification[hidden],.form-apparel-specification[hidden],.form-dimensions[hidden],#form-thickness-field[hidden]{display:none!important}
+.apparel-specification label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700;line-height:1.45}
+.apparel-specification input,.apparel-specification textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px 12px;border:1px solid #a1b7ac;border-radius:12px;background:#f1f3eb;color:#28494a;font:inherit;font-size:14px;line-height:1.45}
+.apparel-specification textarea{resize:vertical;min-height:64px}
+.apparel-specification input:focus-visible,.apparel-specification textarea:focus-visible{outline:2px solid #ac6d3d;outline-offset:2px}
+.apparel-specification small,.apparel-size-error{font-size:14px;line-height:1.5}
+.apparel-size-error{color:#803c22}
+.apparel-size-error:empty{display:none}
+.form-apparel-specification label{margin:0}
+@media(max-width:650px){.apparel-specification input,.apparel-specification textarea{font-size:16px}.card-specifications .card-thickness{flex-direction:row;align-items:center}}
