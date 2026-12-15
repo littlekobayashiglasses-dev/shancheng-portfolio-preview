@@ -2,12 +2,20 @@
    foreground hair stay still while the complete irises follow the pointer. */
 .iris-window {
   background: #fff1ed;
+  /* Fixed, hand-provided eye-opening shapes. Only the image inside moves. */
+  clip-path: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 .iris-window-left {
-  clip-path: ellipse(4.65% 5.35% at 37.35% 53.35%);
+  -webkit-mask-image: url('../assets/yiwei-eye-mask-left.png');
+  mask-image: url('../assets/yiwei-eye-mask-left.png');
 }
 .iris-window-right {
-  clip-path: ellipse(5.15% 5.4% at 56.65% 53.45%);
+  -webkit-mask-image: url('../assets/yiwei-eye-mask-right.png');
+  mask-image: url('../assets/yiwei-eye-mask-right.png');
 }
 .iris-image,
 .iris-window-left .iris-image,
