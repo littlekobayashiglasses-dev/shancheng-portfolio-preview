@@ -1,0 +1,38 @@
+/* Keep the reference button's actual, accessible label as the only label. */
+@media (max-width:420px){
+  .site-header .preview-link{font-size:14px;letter-spacing:0}
+  .site-header .preview-link::before{content:none}
+}
+
+/* A sticky navigation row stays available when the upper row is tucked away.
+   Transforming the header does not change the document layout while scrolling. */
+@media (max-width:650px){
+  .site-header{transition:transform .22s ease}
+  .site-header.is-compact{transform:translateY(calc(-1 * var(--compact-offset, 0px)))}
+  .site-header.is-compact .brand,
+  .site-header.is-compact .header-actions{pointer-events:none}
+  .site-header:focus-within{transform:none}
+}
+
+/* Fade just the text at the edge of the orange strip, preserving its backdrop. */
+.ticker{position:relative}
+.ticker::before,.ticker::after{
+  content:"";position:absolute;top:0;bottom:0;width:clamp(28px,5vw,70px);
+  z-index:1;pointer-events:none
+}
+.ticker::before{left:0;background:linear-gradient(to right,#d99570,rgba(217,149,112,0))}
+.ticker::after{right:0;background:linear-gradient(to left,#f0cba2,rgba(240,203,162,0))}
+
+/* The display area is consistent across columns and never crops artwork. */
+.work-card-image{height:auto;aspect-ratio:1 / 1}
+
+/* Reduce the compounded padding where large sections meet. */
+.collection{padding-bottom:72px}
+.viewer-section{padding-top:72px}
+.about{padding-bottom:80px}
+@media(max-width:650px){
+  .collection{padding-bottom:55px}
+  .viewer-section{padding-top:55px}
+  .about{padding-bottom:60px}
+}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}

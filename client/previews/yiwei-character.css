@@ -1,0 +1,27 @@
+/* 伊薇's original 300 × 300 layers share one canvas. The lashes and
+   foreground hair stay still while the complete irises follow the pointer. */
+.iris-window {
+  background: #fff1ed;
+  /* Fixed, hand-provided eye-opening shapes. Only the image inside moves. */
+  clip-path: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.iris-window-left {
+  -webkit-mask-image: url('../assets/yiwei-eye-mask-left.png');
+  mask-image: url('../assets/yiwei-eye-mask-left.png');
+}
+.iris-window-right {
+  -webkit-mask-image: url('../assets/yiwei-eye-mask-right.png');
+  mask-image: url('../assets/yiwei-eye-mask-right.png');
+}
+.iris-image,
+.iris-window-left .iris-image,
+.iris-window-right .iris-image {
+  clip-path: none;
+  transform: translate(calc(var(--gaze-x, 0px) * .85), max(calc(var(--gaze-y, 0px) * .85), -1.15%));
+}
+.yiwei-lashes { z-index: 3; clip-path: none; }
+.yiwei-front-hair { z-index: 4; clip-path: none; }

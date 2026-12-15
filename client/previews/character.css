@@ -1,0 +1,61 @@
+/* A small companion in the open space above the headline. */
+.hero-copy{position:relative}
+.hero-character{position:absolute;z-index:2;top:58px;right:12px;width:clamp(112px,11vw,156px);aspect-ratio:1;pointer-events:none;transform-origin:50% 88%;animation:character-sway 5.4s ease-in-out infinite;animation-play-state:paused}
+.hero-character.is-in-view{animation-play-state:running}
+.character-image{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 8px 9px rgba(85,97,81,.14))}
+.character-eye{position:absolute;z-index:2;top:53.1%;width:2.1%;height:2.1%;border-radius:50%;background:radial-gradient(circle at 35% 27%,#ffe9a9 0 14%,#cc7627 25%,#a75a20 75%);transform:translate(calc(-50% + var(--gaze-x,0px)),calc(-50% + var(--gaze-y,0px)));transition:transform .16s ease-out}
+.character-eye-left{left:38.5%}.character-eye-right{left:57.6%}
+@keyframes character-sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@media(max-width:1050px){.hero-character{top:52px;right:4px;width:clamp(108px,13vw,135px)}}
+@media(max-width:650px){.hero-character{top:38px;right:6px;width:120px}.hero-copy h1{margin-top:140px}}
+@media(max-width:360px){.hero-character{width:108px;top:40px}.hero-copy h1{margin-top:128px}}
+@media(prefers-reduced-motion:reduce){.hero-character{animation:none!important}.character-eye{transition:none!important}}
+/* Give 山橙 a prominent place above the introduction without covering text. */
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hero-copy .hero-index{order:0}
+.hero-character{position:relative;order:1;top:auto;right:auto;width:min(100%,clamp(330px,35vw,470px));align-self:center;margin:4px auto -24px}
+.hero-copy h1{order:2;margin:8px 0 26px}.hero-copy .hero-bottom{order:3}
+.hero-visual{align-self:stretch}
+@media(max-width:1050px) and (min-width:651px){.hero-character{top:auto;right:auto;width:min(100%,340px);margin:10px auto -12px}.hero-copy h1{margin:8px 0 24px}}
+@media(max-width:650px){.hero-character{top:auto;right:auto;width:min(100%,360px);margin:0 auto -18px}.hero-copy h1{margin:12px 0 22px}.hero-copy{padding-top:15px}}
+@media(max-width:360px){.hero-character{width:min(100%,330px);top:auto}.hero-copy h1{margin-top:12px}}
+/* Clip the orange-and-white iris inside a fixed eye opening; the lid stays still. */
+.iris-window{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;background:#fbe6ce}
+.iris-window-left{clip-path:ellipse(3.55% 3% at 38.5% 53.65%)}
+.iris-window-right{clip-path:ellipse(3.55% 3% at 57.83% 53.65%)}
+.iris-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:translate(var(--gaze-x,0px),var(--gaze-y,0px));transition:transform .16s ease-out;user-select:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){.iris-image{transition:none!important}}
+/* Character layers: separate eye artwork moves beneath the fixed eyelids and glasses. */
+.iris-window{background:transparent}
+.iris-window-left{clip-path:ellipse(4% 4.7% at 38.35% 54.7%)}
+.iris-window-right{clip-path:ellipse(4.1% 4.7% at 57% 54.7%)}
+.eye-frame-layer{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.eye-frame-upper{clip-path:polygon(31% 47%,65% 47%,65% 50.65%,31% 50.65%)}
+.eye-frame-lower{clip-path:polygon(30% 57.15%,65% 57.15%,65% 60.5%,30% 60.5%)}
+/* Nudge 山橙 right and lower, keeping a comfortable space around the text. */
+.hero-character{width:min(100%,clamp(300px,30vw,410px));align-self:flex-end;margin:34px 0 -20px auto}
+@media(max-width:1050px) and (min-width:651px){.hero-character{width:min(100%,310px);margin:34px 0 -12px auto}}
+@media(max-width:650px){.hero-character{width:min(100%,320px);margin:28px 0 -14px auto}}
+@media(max-width:360px){.hero-character{width:min(100%,290px)}}
+/* Raise the resting eye artwork while keeping the eye frames fixed. */
+.iris-image{transform:translate(var(--gaze-x,0px),calc(var(--gaze-y,0px) - .8%))}
+.iris-image{transform:translate(calc(var(--gaze-x,0px) - .33%),calc(var(--gaze-y,0px) - 1%))}
+/* A warm interactive circle sits behind 山橙, slightly down and to the right. */
+.hero-character{isolation:isolate;animation:none;pointer-events:none}
+.character-figure{position:absolute;inset:0;z-index:1;pointer-events:none;transform-origin:50% 88%;animation:character-sway 5.4s ease-in-out infinite;animation-play-state:paused}
+.hero-character.is-in-view .character-figure{animation-play-state:running}
+.character-image{pointer-events:none}
+.character-halo{position:absolute;left:27%;top:26%;width:69%;aspect-ratio:1;border:0;border-radius:50%;padding:0;background:#f4c9a6;cursor:pointer;pointer-events:auto;z-index:0;overflow:visible;transition:background-color .2s ease}
+.character-halo:hover{background:#f1bd96}.character-halo:focus-visible{outline:3px solid #8d5a40;outline-offset:6px}
+.character-glow{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(235,157,85,.9);box-shadow:0 0 0 8px rgba(246,190,113,.2),0 0 26px 8px rgba(243,177,93,.22);opacity:0;pointer-events:none}
+.character-hint{position:absolute;bottom:12%;right:10%;font-size:11px;font-weight:700;letter-spacing:.05em;color:#754a37;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.character-figure{animation:none!important}.character-halo{transition:none!important}}
+/* Give the full irises more room to follow the pointer without moving the frames. */
+.iris-window-left{clip-path:ellipse(5.05% 4.7% at 38.35% 54.7%)}
+.iris-window-right{clip-path:ellipse(5.05% 4.7% at 57% 54.7%)}
+/* Keep the sockets filled while only the orange-white irises move. */
+.iris-window{background:#fff0dc}
+.iris-window-left{clip-path:ellipse(4.6% 4.7% at 38.35% 54.7%)}
+.iris-window-right{clip-path:ellipse(4.6% 4.7% at 57% 54.7%)}
+.iris-window-left .iris-image{clip-path:ellipse(3.7% 4.6% at 38.65% 55%)}
+.iris-window-right .iris-image{clip-path:ellipse(4% 4.6% at 57.3% 55%)}
