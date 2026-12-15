@@ -21,7 +21,7 @@
 .iris-window-left .iris-image,
 .iris-window-right .iris-image {
   clip-path: none;
-  transform: translate(calc(var(--gaze-x, 0px) * .85), max(calc(var(--gaze-y, 0px) * .85), -1%));
+  transform: translate(calc(var(--gaze-x, 0px) * .85), max(calc(var(--gaze-y, 0px) * .85), -1.15%));
 }
 .yiwei-lashes { z-index: 3; clip-path: none; }
 .yiwei-front-hair { z-index: 4; clip-path: none; }
