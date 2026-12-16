@@ -1,7 +1,8 @@
 /* 伊薇's original 300 × 300 layers share one canvas. The lashes and
    foreground hair stay still while the complete irises follow the pointer. */
 .iris-window {
-  background: #fff1ed;
+  /* Warm the lower transition only, to soften the light seam above the fixed lashes. */
+  background: linear-gradient(to bottom, #fff1ed 0 55%, #fbe3dd 56.15%, #f8d6cc 56.85%, #fff1ed 58%);
   /* Fixed, hand-provided eye-opening shapes. Only the image inside moves. */
   clip-path: none;
   -webkit-mask-repeat: no-repeat;
@@ -21,7 +22,7 @@
 .iris-window-left .iris-image,
 .iris-window-right .iris-image {
   clip-path: none;
-  transform: translate(calc(var(--gaze-x, 0px) * .85), max(calc(var(--gaze-y, 0px) * .85), -1.15%));
+  transform: translate(calc(var(--gaze-x, 0px) * .85), calc(max(calc(var(--gaze-y, 0px) * .85), -1.15%) + max(calc(var(--gaze-y, 0px) * .6), 0px)));
 }
 .yiwei-lashes { z-index: 3; clip-path: none; }
 .yiwei-front-hair { z-index: 4; clip-path: none; }
