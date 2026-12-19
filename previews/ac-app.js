@@ -583,6 +583,8 @@
     });
     renderGrid();
   });
+  $('#front-view').addEventListener('click', () => setAngle(0, 0));
+  $('#back-view').addEventListener('click', () => setAngle(180, 0));
   $('#rotate-left').addEventListener('click', () => setAngle(angle - 15));
   $('#rotate-right').addEventListener('click', () => setAngle(angle + 15));
   $('#rotate-up').addEventListener('click', () => setAngle(angle, tilt - 10));

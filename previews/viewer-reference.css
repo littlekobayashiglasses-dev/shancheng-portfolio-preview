@@ -1,0 +1,13 @@
+/* Daerong-inspired product viewer: an airy stage with a floating control dock. */
+.viewer-panel{position:relative}
+.viewer-stage{background:radial-gradient(circle at 50% 34%,#f8f5ec 0%,#e9e6dc 48%,#d7ddd4 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -28px 60px rgba(87,111,95,.1)}
+.viewer-stage.is-standee{background:radial-gradient(circle at 50% 34%,#f7f0da 0%,#e8e0c2 47%,#c8d6c9 100%)}
+.viewer-panel>.viewer-controls{position:relative;z-index:5;width:max-content;max-width:calc(100% - 28px);margin:-28px auto 0;padding:7px 10px;border:1px solid rgba(96,119,108,.16);border-radius:999px;background:rgba(252,251,246,.96);box-shadow:0 9px 24px rgba(47,73,64,.16);color:#294d4c;gap:10px;backdrop-filter:blur(10px)}
+.viewer-panel>.viewer-controls>div{gap:3px}
+.viewer-panel>.viewer-controls button{width:37px;height:35px;border:0;background:transparent;color:#315e5b;font-size:18px}
+.viewer-panel>.viewer-controls button:hover{background:#e8c48e;color:#28494a}
+.viewer-panel>.viewer-controls .face-button{width:auto;padding:0 9px;font-size:12px;font-weight:700}
+.viewer-panel>.viewer-controls .reset-button{width:auto;padding:0 10px;border-left:1px solid #d9dfd5;border-radius:0;font-size:12px}
+.viewer-panel>.viewer-controls #angle-value{color:#56736c;font-size:11px;font-variant-numeric:tabular-nums}
+.viewer-panel>.stage-watermark{margin:10px 2px 0;color:#8c7d4d;font-size:11px;letter-spacing:.08em}
+@media(max-width:650px){.viewer-panel>.viewer-controls{max-width:calc(100% - 16px);margin:-22px auto 0;padding:5px 6px;gap:4px}.viewer-panel>.viewer-controls button{width:32px;height:32px;font-size:16px}.viewer-panel>.viewer-controls .face-button{padding:0 6px;font-size:11px}.viewer-panel>.viewer-controls .reset-button{padding:0 7px;font-size:11px}.viewer-panel>.viewer-controls #angle-value{flex-basis:100%;text-align:center;margin-top:2px}}
