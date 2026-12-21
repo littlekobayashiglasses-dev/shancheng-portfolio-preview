@@ -127,6 +127,8 @@
     // Keep the raw angle continuous so passing 0° never reverses the animation.
     angle = Math.round(next);
     tilt = Math.max(-90, Math.min(90, Math.round(nextTilt)));
+    viewerObject.style.setProperty('--viewer-angle', `${normalizedAngle(angle)}deg`);
+    viewerObject.dataset.angle = String(normalizedAngle(angle));
     $('#viewer-object').style.transform = `rotateX(${tilt}deg) rotateY(${angle}deg)`;
     $('#angle-value').textContent = `水平 ${normalizedAngle(angle)}° · 上下 ${tilt > 0 ? '+' : ''}${tilt}°`;
   }
