@@ -83,7 +83,6 @@
   const viewerObject = $('#viewer-object');
   // Product-demo options: they change the presentation layer only, never the uploaded artwork.
   viewerObject.dataset.material = 'clear';
-  viewerObject.dataset.hardware = 'none';
   stage.dataset.backdrop = 'cream';
   function bindOptionGroup(selector, apply) {
     document.querySelectorAll(selector).forEach(button => {
@@ -93,13 +92,12 @@
           item.classList.toggle('is-active', active);
           item.setAttribute('aria-pressed', String(active));
         });
-        apply(button.dataset[selector.includes('material') ? 'material' : selector.includes('hardware') ? 'hardware' : 'backdrop']);
+        apply(button.dataset[selector.includes('material') ? 'material' : 'backdrop']);
       });
       button.setAttribute('aria-pressed', String(button.classList.contains('is-active')));
     });
   }
   bindOptionGroup('[data-material]', value => { viewerObject.dataset.material = value; });
-  bindOptionGroup('[data-hardware]', value => { viewerObject.dataset.hardware = value; });
   bindOptionGroup('[data-backdrop]', value => { stage.dataset.backdrop = value; });
   function updateSourceRatio() {
     if (viewerImage.naturalWidth && viewerImage.naturalHeight) {
@@ -405,7 +403,6 @@
     const isAcrylic = work.category === 'acrylic';
     stage.classList.toggle('is-standee', isAcrylic);
     $('#viewer-object').classList.toggle('is-standee', isAcrylic);
-    $('#viewer-hardware-options').hidden = !isAcrylic;
     $('#thickness-control').hidden = !isAcrylic;
     $('#thickness-error').textContent = '';
     const thickness = workThickness(work);
